@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keep - Cloud Notepad</title>
+    <meta name="description" content="A simple, premium cloud-synced notepad.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- PIN Overlay -->
+    <div class="pin-overlay active" id="pin-overlay">
+        <div class="pin-card">
+            <span class="material-icons-outlined pin-logo">lock</span>
+            <div class="pin-header">
+                <h2 class="pin-title" id="pin-title">Enter your PIN</h2>
+                <p class="pin-subtitle" id="pin-subtitle">Enter the secret 4-digit PIN to unlock.</p>
+            </div>
+            <div class="pin-input-group">
+                <input type="password" class="pin-digit" maxlength="1" id="pin-1" autocomplete="off" inputmode="numeric">
+                <input type="password" class="pin-digit" maxlength="1" id="pin-2" autocomplete="off" inputmode="numeric">
+                <input type="password" class="pin-digit" maxlength="1" id="pin-3" autocomplete="off" inputmode="numeric">
+                <input type="password" class="pin-digit" maxlength="1" id="pin-4" autocomplete="off" inputmode="numeric">
+            </div>
+            <p class="pin-error" id="pin-error"></p>
+        </div>
+    </div>
+    <header class="header">
+        <div class="logo">
+            <span class="material-icons-outlined">lightbulb</span>
+            <h1>Keep</h1>
+        </div>
+        <div class="header-actions">
+            <span class="material-icons-outlined bin-toggle" id="bin-toggle" title="Recycle Bin">delete</span>
+            <span class="material-icons-outlined theme-toggle" id="theme-toggle" title="Toggle Theme">dark_mode</span>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Note Input Area -->
+        <section class="note-input-container" id="note-input-container">
+            <form id="note-form" class="note-form">
+                <input type="text" id="note-title" placeholder="Title" class="note-title" autocomplete="off">
+                <textarea id="note-body" placeholder="Take a note..." class="note-body" rows="1"></textarea>
+                <div class="form-actions" id="form-actions">
+                    <button type="submit" class="btn-save">Close</button>
+                </div>
+            </form>
+        </section>
+        
+        <h2 id="view-title" class="hidden" style="width: 100%; max-width: 1200px; padding: 0 24px;">Recycle Bin</h2>
+
+        <!-- Loading Indicator -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading notes...</p>
+        </div>
+
+        <!-- Notes Grid Area -->
+        <section class="notes-grid" id="notes-grid">
+            <!-- Notes will be injected here dynamically via JS -->
+        </section>
+    </main>
+
+    <!-- Modal for Editing Note -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <form id="edit-note-form">
+                <input type="hidden" id="edit-note-id">
+                <input type="text" id="edit-note-title" class="note-title" placeholder="Title">
+                <textarea id="edit-note-body" class="note-body" rows="3" placeholder="Take a note..."></textarea>
+                <div class="modal-actions" id="modal-actions-active">
+                    <button type="button" id="btn-delete" class="btn-delete" title="Delete note">
+                        <span class="material-icons-outlined">delete</span>
+                    </button>
+                    <button type="submit" class="btn-save">Close</button>
+                </div>
+                <div class="modal-actions hidden" id="modal-actions-bin">
+                    <button type="button" id="btn-permanent-delete" class="btn-delete" title="Permanently delete note">
+                        <span class="material-icons-outlined" style="color:var(--accent-color)">delete_forever</span>
+                    </button>
+                    <button type="button" id="btn-restore" class="btn-save" title="Restore note">Restore</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
